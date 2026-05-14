@@ -7,13 +7,24 @@ import React from "react";
 const projects = [
     {
         title: "Smart Waste Classification",
-        description: "A machine learning solution that uses computer vision to classify waste into different categories, aiming to automate and optimize waste management processes.",
-        image: "https://images.unsplash.com/photo-1532187875605-7fe3588a1652?auto=format&fit=crop&q=80&w=1000",
-        tags: ["Machine Learning", "Python", "Computer Vision"],
+        description:
+            "Developed a CNN model for waste classification. Applied data preprocessing and augmentation techniques using TensorFlow/Keras and implemented a real-time prediction system.",
+        image:
+            "https://images.unsplash.com/photo-1532187875605-7fe3588a1652?auto=format&fit=crop&q=80&w=1000",
+        tags: ["Deep Learning", "CNN", "TensorFlow", "Computer Vision"],
         link: "#",
-        github: "#"
+        github: "https://github.com/saikumarkoda13-ai/smart-waste-classification"
     },
-    // Add more projects here if needed
+    {
+        title: "Parcel Damage Classification using Computer Vision & Deep Learning",
+        description:
+            "Built a CNN-based damage detection system using ResNet. Applied image preprocessing techniques and evaluated the model using accuracy and precision metrics.",
+        image:
+            "https://images.unsplash.com/photo-1581093588401-22c2b6d7f5c1?auto=format&fit=crop&q=80&w=1000",
+        tags: ["Deep Learning", "CNN", "ResNet", "Computer Vision"],
+        link: "#",
+        github: "https://github.com/saikumarkoda13-ai/damage"
+    }
 ];
 
 function ProjectCard({ project }: { project: typeof projects[0] }) {
@@ -70,7 +81,10 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
                 >
                     <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag, i) => (
-                            <span key={i} className="text-[10px] uppercase tracking-wider font-bold text-primary-light px-3 py-1 glass rounded-full">
+                            <span
+                                key={i}
+                                className="text-[10px] uppercase tracking-wider font-bold text-primary-light px-3 py-1 glass rounded-full"
+                            >
                                 {tag}
                             </span>
                         ))}
@@ -85,17 +99,24 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
                     </p>
 
                     <div className="flex gap-4 pt-2">
-                        <a href={project.github} className="p-3 glass rounded-full hover:bg-white hover:text-black transition-all border border-white/5">
+                        <a
+                            href={project.github}
+                            target="_blank"
+                            className="p-3 glass rounded-full hover:bg-white hover:text-black transition-all border border-white/5"
+                        >
                             <Github size={20} />
                         </a>
-                        <a href={project.link} className="p-3 glass rounded-full hover:bg-primary hover:text-white transition-all border border-white/5">
+                        <a
+                            href={project.link}
+                            target="_blank"
+                            className="p-3 glass rounded-full hover:bg-primary hover:text-white transition-all border border-white/5"
+                        >
                             <ExternalLink size={20} />
                         </a>
                     </div>
                 </motion.div>
             </div>
 
-            {/* Subtle Border Light */}
             <div className="absolute inset-0 border border-white/5 group-hover:border-primary/30 rounded-3xl transition-all duration-500" />
         </motion.div>
     );
@@ -114,10 +135,12 @@ export default function Projects() {
                     >
                         Selected <span className="text-primary-light">Works</span>
                     </motion.h2>
-                    <p className="text-slate-400 font-light">A showcase of my recent coding projects and experiments.</p>
+                    <p className="text-slate-400 font-light">
+                        A showcase of my recent coding projects and experiments.
+                    </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
                     {projects.map((project, idx) => (
                         <motion.div
                             key={idx}
